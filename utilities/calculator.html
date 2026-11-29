@@ -10,6 +10,8 @@
   <script src="../css/tailwind 3.4.17.css"></script>
   <!-- Google Fonts: Roboto & Roboto Mono -->
   <link href="../css/fonts.css" rel="stylesheet" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="max-age=86400">
   <style>
     /* ==========================================================================
        SISTEMA DE DISEÑO MATERIAL DESIGN 3 (VARIABLES CSS - MODO CLARO Y OSCURO)
@@ -291,7 +293,6 @@
       max-width: 64rem;
       width: 100%;
       margin: 0 auto;
-      padding: 1rem 1rem 0.5rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -313,10 +314,10 @@
         position: static !important;
         inset: auto !important;
         transform: none !important;
-        height: auto !important;
         flex: 1 1 0% !important;
         max-width: 28rem !important;
         border-radius: 28px !important;
+        max-height: 600px !important;
       }
 
       #history-backdrop,
@@ -341,7 +342,7 @@
 <body class="antialiased selection:bg-blue-500/20">
 
   <!-- Barra Superior Minimalista Material Design 3 -->
-  <header class="w-full max-w-5xl mx-auto px-4 pt-4 pb-2 flex items-center justify-between">
+  <header class="w-full max-w-5xl mx-auto flex items-center justify-between">
     <div class="flex items-center gap-3">
       <div class="w-10 h-10 rounded-2xl flex items-center justify-center shadow-sm"
           style="background-color: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container);">
@@ -392,12 +393,11 @@
   </header>
 
   <!-- Contenedor Principal Responsivo -->
-  <main
-      class="flex-1 w-full max-w-5xl mx-auto px-4 py-3 sm:py-6 flex flex-col lg:flex-row items-stretch justify-center gap-6">
+  <main class="max-w-5xl mx-auto px-4 py-3 sm:py-6 flex-col lg:flex-row items-stretch justify-center gap-6">
 
     <!-- TARJETA PRINCIPAL DE LA CALCULADORA -->
     <section aria-label="Calculadora"
-        class="w-full lg:w-[440px] xl:w-[460px] flex-shrink-0 md-card rounded-[28px] p-4 sm:p-6 flex flex-col justify-between">
+        class="w-full lg:w-[440px] xl:w-[460px] flex-shrink-0 md-card rounded-[28px] p-4 sm:p-6 flex flex-col">
 
       <!-- Pantalla Dual (Expresión completa arriba + Resultado principal abajo) -->
       <div
@@ -428,13 +428,13 @@
             style="border-color: var(--md-sys-color-outline-variant);">
           <span class="text-sm font-medium opacity-50 select-none">=</span>
           <div id="result-display"
-              class="font-mono-calc text-right text-3xl sm:text-4xl md:text-[2.65rem] font-semibold tracking-tight overflow-x-auto whitespace-nowrap custom-scroll leading-tight w-full"
+              class="font-mono-calc text-right text-3xl sm:text-4xl md:text-[2.65rem] font-semibold tracking-tight whitespace-nowrap custom-scroll leading-tight w-full"
               style="color: var(--md-sys-color-on-surface);" aria-live="assertive">0</div>
         </div>
       </div>
 
       <!-- Teclado Matricial Material Design 3 -->
-      <div class="grid grid-cols-4 gap-2.5 sm:gap-3 flex-1" role="group" aria-label="Teclado numérico y operadores">
+      <div class="grid grid-cols-4 gap-2.5 sm:gap-3" role="group" aria-label="Teclado numérico y operadores">
 
         <!-- Fila 1: AC (ocupa 2 columnas), Borrar último (DEL), Dividir (÷) -->
         <button type="button" data-action="clear-all" data-key="Escape"

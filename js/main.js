@@ -108,6 +108,11 @@ const videoElement = document.getElementById('myVideo');
 const wallpaperSelection = document.getElementById('wallpaper-selection');
 let currentWallpaper = localStorage.getItem('currentWallpaper')
 
+if (!currentWallpaper || !wallpapers.includes(currentWallpaper)) {
+	currentWallpaper = wallpapers[Math.floor(Math.random() * wallpapers.length)];
+	localStorage.setItem('currentWallpaper', currentWallpaper);
+}
+
 videoElement.children[0].src = `./wallpapers/${currentWallpaper}`;
 videoElement.load();
 videoElement.play().catch(() => { });
