@@ -182,6 +182,12 @@ function hideWallpaperSelection() {
 	clearTimeout(wallpaperSelectionTimeout);
 }
 
+document.addEventListener('keydown', (e) => {
+	if (e.key === 'w' || e.key === 'W') {
+		displayWallpaperSelection();
+	}
+});
+
 
 
 /*
