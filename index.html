@@ -8,6 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="Cache-Control" content="max-age=86400">
     <link rel="stylesheet" href="./css/main.css">
+    <link rel="stylesheet" href="./css/animations.css">
 </head>
 
 <body>
@@ -19,11 +20,14 @@
             </video>
         </section>
         <section id="datetime-container">
-            <p id="date" class="vidrio-esmerilado"></p>
-            <time id="reloj" datetime="" class="vidrio-esmerilado">--:--:--</time>
-            <div class="links">
-                <a href="./utilities/calculator.html" class="link vidrio-esmerilado" target="_blank">Calculadora</a>
-                <a href="./utilities/calendar.html" class="link vidrio-esmerilado" target="_blank">Calendario</a>
+            <div id="date-time-animations">
+                <p id="date" class="vidrio-esmerilado"><span></span></p>
+                <time id="reloj" datetime="" class="vidrio-esmerilado"><span></span></time>
+                <div class="links">
+                    <a href="./utilities/calculator.html" class="link vidrio-esmerilado" target="_blank">Calculadora</a>
+                    <span class="vidrio-esmerilado ask-btn hidden">?</span>
+                    <a href="./utilities/calendar.html" class="link vidrio-esmerilado" target="_blank">Calendario</a>
+                </div>
             </div>
             <div id="WallpaperLast" class="changeWallpaper"></div>
             <div id="wallpaperNext" class="changeWallpaper"></div>
@@ -36,6 +40,7 @@
     </container>
 
     <script src="./js/main.js" defer></script>
+    <script src="./js/animations.js" defer></script>
 
 </body>
 

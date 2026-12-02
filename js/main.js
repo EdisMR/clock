@@ -1,8 +1,8 @@
 
 const TIMEZONE = "America/Costa_Rica";
 const DIAS_SEMANA = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
-const elementoReloj = document.getElementById('reloj');
-const elementoFecha = document.getElementById('date');
+const elementoReloj = document.getElementById('reloj').children[0];
+const elementoFecha = document.getElementById('date').children[0];
 const wallpapers = [
 	"vdd(3).mp4",
 	"vdd(5).mp4",
@@ -37,7 +37,6 @@ DATE FUNCTIONALITY
 // Cache for date formatting to avoid repeated calculations
 let lastDate = null;
 let cachedFecha = '';
-const reloj = document.getElementById('reloj');
 
 function obtenerFechaLocal() {
 	return new Date(new Date().toLocaleString("en-US", { timeZone: TIMEZONE }));
@@ -86,10 +85,10 @@ elementoFecha.addEventListener('click', () => {
 	}
 });
 
-reloj.addEventListener('click', () => {
+elementoReloj.addEventListener('click', () => {
 	playPause();
 });
-reloj.addEventListener('contextmenu', () => {
+elementoReloj.addEventListener('contextmenu', () => {
 	switchDebugInfo();
 });
 
