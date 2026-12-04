@@ -101,10 +101,13 @@ WALLPAPER FUNCTIONALITY
 */
 
 
-const wallpaperNext = document.getElementById('wallpaperNext');
-const WallpaperLast = document.getElementById('WallpaperLast');
+const wallpaperRight = document.getElementById('WallpaperRight');
+const wallpaperCenter = document.getElementById('WallpaperCenter');
+const wallpaperLeft = document.getElementById('WallpaperLeft');
 const videoElement = document.getElementById('myVideo');
 const wallpaperSelection = document.getElementById('wallpaper-selection');
+const mainContenContainer = document.querySelector('.main-content');
+
 let currentWallpaper = localStorage.getItem('currentWallpaper')
 
 if (!currentWallpaper || !wallpapers.includes(currentWallpaper)) {
@@ -144,8 +147,49 @@ function changeWallpaper(infoSelection) {
 	hideWallpaperSelection()
 }
 
-wallpaperNext.addEventListener('click', () => displayWallpaperSelection());
-WallpaperLast.addEventListener('click', () => displayWallpaperSelection());
+wallpaperCenter.addEventListener('click', () => displayWallpaperSelection());
+
+
+
+var alternativePositionActive = false;
+const localstorageKey = 'alternativePosition';
+const savedPosition = localStorage.getItem(localstorageKey);
+if (savedPosition) {
+	switchAlternativePosition(savedPosition);
+	alternativePositionActive = true;
+}
+function switchAlternativePosition(position) {
+	if (window.innerWidth < 600) {
+		return;
+	}
+	if (alternativePositionActive) {
+		removeAlternativePosition()
+		return
+	}
+	switch (position) {
+		case 'l':
+			removeAlternativePosition()
+			mainContenContainer.classList.add('main-content-left-side');
+			alternativePositionActive = true;
+			localStorage.setItem(localstorageKey, 'l');
+			break;
+		case 'r':
+			removeAlternativePosition()
+			mainContenContainer.classList.add('main-content-right-side');
+			alternativePositionActive = true;
+			localStorage.setItem(localstorageKey, 'r');
+			break;
+		default:
+			removeAlternativePosition()
+			break;
+	}
+}
+function removeAlternativePosition() {
+	mainContenContainer.classList.remove('main-content-right-side');
+	mainContenContainer.classList.remove('main-content-left-side');
+	alternativePositionActive = false;
+	localStorage.removeItem(localstorageKey);
+}
 
 
 

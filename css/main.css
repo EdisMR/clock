@@ -20,6 +20,17 @@ body {
 	width: 100vw;
 	height: 60vh;
 	text-align: center;
+	transition: all 0.3s ease-in-out;
+}
+
+.main-content-left-side{
+	justify-content: flex-start;
+	padding-left: 50px;
+}
+
+.main-content-right-side{
+	justify-content: flex-end;
+	padding-right: 50px;
 }
 
 #date {
@@ -60,35 +71,38 @@ body {
 	z-index: -1;
 }
 
-.changeWallpaper {
+.bottomControl {
 	position: fixed;
 	bottom: 50px;
-	background-color: rgba(57, 209, 27, 0);
 	color: #fff;
 	border-radius: 5px;
 	cursor: pointer;
 	width: 30vw;
 	height: 20vh;
 	transition: all 0.2s ease-in-out;
-	/* border: 2px solid rgba(255, 255, 255, 0.2); */
 }
 
-.changeWallpaper:hover {
+.bottomControl:hover {
 	background-color: rgba(58, 58, 58, 0.315);
 	scale: 1.05;
 }
 
-.changeWallpaper:active {
+.bottomControl:active {
 	background-color: rgba(190, 190, 190, 0.76);
 	scale: 0.95;
 }
 
-#wallpaperNext {
+#WallpaperRight {
 	right: 50px;
 }
 
-#WallpaperLast {
+#WallpaperLeft {
 	left: 50px;
+}
+
+#WallpaperCenter {
+	left: 50%;
+	transform: translateX(-50%);
 }
 
 #debug-info {
@@ -178,8 +192,9 @@ body {
 		font-size: 70px;
 	}
 
-	.changeWallpaper {
+	.bottomControl {
 		height: 20vh;
+		width: 22vw;
 	}
 }
 
@@ -192,7 +207,7 @@ body {
 		font-size: 100px;
 	}
 
-	.changeWallpaper {
+	.bottomControl {
 		width: 25vw;
 		height: 20vh;
 	}
@@ -219,7 +234,7 @@ body {
 		font-size: 170px;
 	}
 
-	.changeWallpaper {
+	.bottomControl {
 		width: 20vw;
 		height: 20vh;
 	}

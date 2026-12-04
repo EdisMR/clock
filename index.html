@@ -25,12 +25,15 @@
                 <time id="reloj" datetime="" class="vidrio-esmerilado"><span></span></time>
                 <div class="links">
                     <a href="./utilities/calculator.html" class="link vidrio-esmerilado" target="_blank">Calculadora</a>
-                    <span class="vidrio-esmerilado ask-btn hidden">?</span>
+                    <span class="vidrio-esmerilado ask-btn">?</span>
                     <a href="./utilities/calendar.html" class="link vidrio-esmerilado" target="_blank">Calendario</a>
                 </div>
             </div>
-            <div id="WallpaperLast" class="changeWallpaper"></div>
-            <div id="wallpaperNext" class="changeWallpaper"></div>
+            <div id="bottomControls">
+                <div id="WallpaperLeft" class="bottomControl" onclick="switchAlternativePosition('l')"></div>
+                <div id="WallpaperCenter" class="bottomControl"></div>
+                <div id="WallpaperRight" class="bottomControl" onclick="switchAlternativePosition('r')"></div>
+            </div>
         </section>
 
         <section id="wallpaper-selection">
