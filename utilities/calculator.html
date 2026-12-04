@@ -239,12 +239,17 @@
       background-color: var(--md-sys-color-surface-container-low);
       border: 1px solid transparent;
       transition: all 0.2s ease;
+      transform: scale(1);
     }
 
     .history-item:hover {
       background-color: var(--md-sys-color-surface-container);
       border-color: var(--md-sys-color-outline-variant);
       transform: translateY(-1px);
+    }
+
+    .history-item:active {
+      transform: scale(0.97);
     }
 
     /* Toast de notificación (sin usar alert) */
@@ -337,6 +342,11 @@
         margin: 0 auto;
       }
     }
+
+    #result-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
   </style>
 </head>
 
@@ -355,7 +365,7 @@
       </div>
       <div>
         <h1 class="text-lg sm:text-xl font-bold tracking-tight leading-tight">Calculadora</h1>
-        <p class="text-xs opacity-70 sm:block">@EdisMR - v202612022</p>
+        <p class="text-xs opacity-70 sm:block">@EdisMR - v202612041</p>
       </div>
     </div>
 
@@ -560,7 +570,7 @@
                 d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
           </svg>
           <p class="text-sm font-medium">Aún no hay cálculos guardados</p>
-          <p class="text-xs mt-1">Realiza una operación y presiona <strong class="font-semibold">=</strong> para verla
+          <p class="text-xs mt-1">Realiza una operación y presiona "<strong class="font-semibold">=</strong>" para verla
             aquí.</p>
         </div>
       </div>
