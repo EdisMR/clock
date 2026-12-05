@@ -1,0 +1,244 @@
+/* Variables de Material Design 3 (Light Theme) */
+:root {
+	--md-sys-color-primary: #6750A4;
+	--md-sys-color-on-primary: #FFFFFF;
+	--md-sys-color-primary-container: #EADDFF;
+	--md-sys-color-on-primary-container: #21005E;
+	--md-sys-color-surface: #FFFBFE;
+	--md-sys-color-on-surface: #1C1B1F;
+	--md-sys-color-surface-variant: #E7E0EC;
+	--md-sys-color-on-surface-variant: #49454F;
+	--md-sys-color-outline: #79747E;
+	--md-sys-color-outline-variant: #CAC4D0;
+	--md-sys-color-shadow: rgba(0, 0, 0, 0.1);
+}
+
+
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+	font-family: 'Roboto', sans-serif;
+}
+
+body {
+	background-color: #F3F3F8;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	gap: 40px;
+	min-height: 100vh;
+	padding: 24px;
+	color: var(--md-sys-color-on-surface);
+	user-select: none;
+}
+
+/* Contenedor principal de la vista anual */
+.year-container {
+	background-color: var(--md-sys-color-surface);
+	border-radius: 28px;
+	box-shadow: 0 4px 20px var(--md-sys-color-shadow);
+	width: 100%;
+	max-width: 960px;
+	padding: 28px;
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+}
+
+/* Cabecera general con el Año y los botones de navegación anual */
+.year-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 0 8px;
+}
+
+.year-display {
+	font-size: 24px;
+	font-weight: 500;
+	color: var(--md-sys-color-on-surface);
+}
+
+.nav-group {
+	display: flex;
+	gap: 8px;
+}
+
+.icon-btn {
+	background: transparent;
+	border: none;
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	color: var(--md-sys-color-on-surface-variant);
+	transition: background-color 0.2s ease;
+}
+
+.icon-btn:hover {
+	background-color: var(--md-sys-color-surface-variant);
+}
+
+.icon-btn:active {
+	transform: scale(0.95);
+}
+
+/* Cuadrícula de 12 meses (3 columnas x 4 filas en pantallas grandes) */
+.months-grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 20px;
+}
+
+@media (max-width: 900px) {
+	.months-grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+@media (max-width: 580px) {
+	.months-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* Tarjeta individual para cada mes */
+.mini-month {
+	background-color: var(--md-sys-color-surface);
+	border: 1px solid var(--md-sys-color-outline-variant);
+	border-radius: 16px;
+	padding: 16px;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	transition: all 0.2s ease;
+	box-shadow: 0 0 0 var(--md-sys-color-shadow);
+	transform: scale(1);
+}
+
+.mini-month:hover {
+	box-shadow: 0 4px 12px var(--md-sys-color-shadow);
+	transform: scale(1.01);
+}
+
+.mini-month-title {
+	font-size: 14px;
+	font-weight: 500;
+	text-transform: capitalize;
+	color: var(--md-sys-color-on-surface);
+	margin-bottom: 2px;
+}
+
+/* Días de la semana abreviados (Lunes a Domingo) */
+.mini-weekdays {
+	display: grid;
+	grid-template-columns: repeat(7, 1fr);
+	text-align: center;
+	font-size: 11px;
+	font-weight: 500;
+	color: var(--md-sys-color-outline);
+}
+
+/* Celdas de días del mini mes */
+.mini-days-grid {
+	display: grid;
+	grid-template-columns: repeat(7, 1fr);
+	row-gap: 2px;
+}
+
+.mini-day {
+	aspect-ratio: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 14px;
+	border-radius: 50%;
+	margin: auto;
+	width: 26px;
+	height: 26px;
+	color: var(--md-sys-color-on-surface);
+	user-select: none;
+}
+
+/* Días fuera del mes actual */
+.mini-day.outside {
+	color: var(--md-sys-color-outline);
+	opacity: 0.35;
+}
+
+/* Día de hoy en la vista general */
+.mini-day.today {
+	border: 1.5px solid var(--md-sys-color-primary);
+	font-weight: 700;
+}
+
+
+/* Variables de Material Design 3 (Dark Theme) */
+@media (prefers-color-scheme: dark) {
+	:root {
+		--md-sys-color-primary: #D0BCFF;
+		--md-sys-color-on-primary: #381E72;
+		--md-sys-color-primary-container: #4F378B;
+		--md-sys-color-on-primary-container: #EADDFF;
+		--md-sys-color-surface: rgb(52, 50, 59);
+		--md-sys-color-on-surface: #E6E1E5;
+		--md-sys-color-surface-variant: #49454F;
+		--md-sys-color-on-surface-variant: #CAC4D0;
+		--md-sys-color-outline: #938F99;
+		--md-sys-color-outline-variant: #49454F;
+		--md-sys-color-shadow: rgba(0, 0, 0, 0.5);
+	}
+
+	body {
+		background-color: #121212;
+		color: var(--md-sys-color-on-surface);
+	}
+}
+
+/* printing style */
+@media print {
+	body {
+		background-color: #fff;
+		color: #000;
+	}
+
+	.year-container {
+		box-shadow: none;
+		border: none;
+		padding: 0;
+	}
+
+	.mini-month {
+		border: 1px solid #000;
+	}
+
+	.icon-btn {
+		display: none;
+	}
+
+	.mini-day.today {
+		border: none;
+		font-weight: normal;
+	}
+}
+
+.transition-appear {
+	animation: transition-appear 0.5s ease forwards;
+}
+
+@keyframes transition-appear {
+	0% {
+		opacity: 0;
+		transform: scale(0.95);
+	}
+
+	100% {
+		opacity: 1;
+		transform: scale(1);
+	}
+}

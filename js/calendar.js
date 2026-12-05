@@ -2,6 +2,7 @@ const yearDisplay = document.getElementById('yearDisplay');
 const monthsGrid = document.getElementById('monthsGrid');
 const prevYearBtn = document.getElementById('prevYearBtn');
 const nextYearBtn = document.getElementById('nextYearBtn');
+const yearContainer = document.querySelector('.year-container');
 
 let currentYear = new Date().getFullYear();
 
@@ -81,6 +82,7 @@ function renderYearView() {
 	}
 	// Desplazarse al mes actual si el año coincide
 	scrollToCurrentDate();
+	triggeryearContainerAnimation();
 }
 
 function createMiniDay(dayNum, isOutside) {
@@ -97,11 +99,13 @@ function createMiniDay(dayNum, isOutside) {
 prevYearBtn.addEventListener('click', () => {
 	currentYear--;
 	renderYearView();
+
 });
 
 nextYearBtn.addEventListener('click', () => {
 	currentYear++;
 	renderYearView();
+
 });
 
 // Inicializar vista al cargar
@@ -119,10 +123,31 @@ function scrollToCurrentDate() {
 }
 
 
+/* animate year change */
+var animationTriggered = false
+function triggeryearContainerAnimation() {
+	if (!animationTriggered) {
+		yearContainer.classList.add('transition-appear');
+		animationTriggered = true;
+	}
+}
+yearContainer.addEventListener('animationend', () => {
+	yearContainer.classList.remove('transition-appear');
+	animationTriggered = false;
+})
 
 
+window.addEventListener('keydown', (event) => {
+	if (event.key === 'ArrowLeft') {
+		prevYearBtn.click();
+	}
+	else if (event.key === 'ArrowRight') {
+		nextYearBtn.click();
+	}
+});
 
-function displayBorders(){
+
+function displayBorders() {
 	var elements = document.all;
 	for (var i = 0; i < elements.length; i++) {
 		/* random color */

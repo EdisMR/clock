@@ -101,9 +101,7 @@ WALLPAPER FUNCTIONALITY
 */
 
 
-const wallpaperRight = document.getElementById('WallpaperRight');
 const wallpaperCenter = document.getElementById('WallpaperCenter');
-const wallpaperLeft = document.getElementById('WallpaperLeft');
 const videoElement = document.getElementById('myVideo');
 const wallpaperSelection = document.getElementById('wallpaper-selection');
 const mainContenContainer = document.querySelector('.main-content');
@@ -225,9 +223,17 @@ function hideWallpaperSelection() {
 	clearTimeout(wallpaperSelectionTimeout);
 }
 
+
 document.addEventListener('keydown', (e) => {
-	if (e.key === 'w' || e.key === 'W') {
+	console.log(e)
+	if (e.key === 'w' || e.key === 'W' || e.key === 'ArrowUp') {
 		displayWallpaperSelection();
+	}
+	if (e.key === 'ArrowLeft') {
+		switchAlternativePosition('l')
+	}
+	if (e.key === 'ArrowRight') {
+		switchAlternativePosition('r')
 	}
 });
 
@@ -251,7 +257,7 @@ function switchDebugInfo() {
 function displayDebugInfo() {
 	const debugInfo = document.getElementById('debug-info');
 	const wScreen = window.screen;
-	debugInfo.innerHTML = `Version:v202612041<br>Screen: ${wScreen.width}x${wScreen.height}<br>Page Size: ${window.innerWidth}x${window.innerHeight}<br>Orientation: ${window.innerWidth > window.innerHeight ? 'Landscape' : 'Portrait'}<br>Pixel Depth: ${wScreen.pixelDepth} bits<br>Color Depth: ${wScreen.colorDepth} bits<br>Current Wallpaper: ${currentWallpaper}`;
+	debugInfo.innerHTML = `Version:v202612052<br>Screen: ${wScreen.width}x${wScreen.height}<br>Page Size: ${window.innerWidth}x${window.innerHeight}<br>Orientation: ${window.innerWidth > window.innerHeight ? 'Landscape' : 'Portrait'}<br>Pixel Depth: ${wScreen.pixelDepth} bits<br>Color Depth: ${wScreen.colorDepth} bits<br>Current Wallpaper: ${currentWallpaper}`;
 }
 
 window.addEventListener('resize', () => {
